@@ -1,73 +1,11 @@
 # Adversarial Robustness Amplification in Convolutional Neural Networks Through Adaptive Lightweight Defense Mechanisms
 
-An end-to-end **PyTorch + FastAPI + React (TypeScript)** research platform and interactive laboratory for evaluating and mitigating $L_\infty$ adversarial attacks (**FGSM** and **PGD-10**) on lightweight Convolutional Neural Networks (**MobileNetV2**, **ShuffleNetV2**, **SqueezeNet**) using **validation-driven adaptive preprocessing defenses** (**Gaussian Denoising**, **JPEG Compression**, and **Bit-Depth Reduction**).
 
-**GitHub Repository:** https://github.com/SHREYA05102006/adversarial-robustness-cnn.git
 
----
 
-## Quick Start (Windows)
 
-### Prerequisites
-1. **Python 3.10 – 3.12** (with `python` added to PATH)
-2. **Node.js 18+** (includes `npm`)
 
-### Option A: One-Click Launchers (Recommended)
-1. **Start the PyTorch FastAPI Backend:** Double-click `start_backend.bat` (or run `.\start_backend.bat` in PowerShell). On first run, it creates `backend\.venv`, installs `backend\requirements.txt`, and starts Uvicorn at `http://127.0.0.1:8000`.
-2. **Start the React + Vite Frontend:** Double-click `start_frontend.bat` (or run `.\start_frontend.bat` in PowerShell). On first run, it installs `npm` packages and starts Vite at `http://localhost:5173`.
-3. Open `http://localhost:5173` in your browser.
 
-### Option B: Manual PowerShell Commands
-```powershell
-# Terminal 1 — Backend (run from the backend/ directory)
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-```
-
-```powershell
-# Terminal 2 — Frontend (open a separate PowerShell terminal in the project root directory)
-npm install
-npm run dev
-```
-
-### Configuring the Backend URL
-By default, the frontend connects to `http://127.0.0.1:8000`. To change it, edit `BACKEND_BASE_URL` in [src/services/apiClient.ts](src/services/apiClient.ts):
-```ts
-export const BACKEND_BASE_URL = 'http://127.0.0.1:8000';
-```
-
-### Before Creating a `.zip` to Share
-To keep the archive small and portable, **exclude** these local/generated folders when zipping:
-- `node_modules\`
-- `dist\`
-- `backend\.venv\`
-- `backend\__pycache__\`
-
-**Keep** `backend\checkpoints\` (`MobileNetV2_best.zip`, `ShuffleNetV2_best.zip`, `SqueezeNet_best.zip`) and `public\samples\` so the models and CIFAR-10 sample images work out of the box.
-
----
-
-## Table of Contents
-1. [Project Overview & Problem Statement](#1-project-overview--problem-statement)
-2. [Objectives & Key Features](#2-objectives--key-features)
-3. [System Architecture & Workflow](#3-system-architecture--workflow)
-4. [Dataset Details (CIFAR-10)](#4-dataset-details-cifar-10)
-5. [Target Lightweight CNN Models](#5-target-lightweight-cnn-models)
-6. [Adversarial Attack Algorithms](#6-adversarial-attack-algorithms)
-7. [Lightweight Preprocessing Defenses](#7-lightweight-preprocessing-defenses)
-8. [Validation-Driven Adaptive Defense Selection](#8-validation-driven-adaptive-defense-selection)
-9. [Technologies & Software Requirements](#9-technologies--software-requirements)
-10. [Project Folder Structure](#10-project-folder-structure)
-11. [Selected Implementation Excerpts](#11-selected-implementation-excerpts)
-12. [Experimental Configuration & Evaluation Methodology](#12-experimental-configuration--evaluation-methodology)
-13. [Verified Results](#13-verified-results)
-14. [Application Screenshots](#14-application-screenshots)
-15. [Limitations & Future Enhancements](#15-limitations--future-enhancements)
-
----
 
 ## 1. Project Overview & Problem Statement
 
@@ -267,18 +205,10 @@ def apply_defense_tensor(x_01: torch.Tensor, defense_name: str) -> torch.Tensor:
 
 ---
 
-## 14. Application Screenshots
 
-> *Add your screenshots to `docs/screenshots/` to render them below:*
 
-![Simulator](docs/screenshots/simulator.png)
-![Benchmarks](docs/screenshots/benchmarks.png)
-![Efficiency](docs/screenshots/efficiency.png)
-![Methodology](docs/screenshots/methodology.png)
 
----
-
-## 15. Limitations & Future Enhancements
+## 14. Limitations & Future Enhancements
 
 - **Limitations:** CIFAR-10 (`32×32` upscaled to `224×224`) scope; non-differentiable defenses (JPEG, Bit-Depth) may be vulnerable to BPDA/EOT-aware adaptive attackers; current argmax selection does not penalize JPEG latency.
 - **Future Enhancements:** Cost-aware adaptive selection (balancing accuracy vs. latency), GPU-accelerated full 10,000-image seed-locked verification, and extension to ImageNet-scale datasets.
