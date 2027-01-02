@@ -1,0 +1,18 @@
+# Dependencies & Virtual Environments
+node_modules/
+backend/.venv/
+.venv/
+
+# Build & Cache
+dist/
+__pycache__/
+*.py[cod]
+backend.zip
+
+# Environment & Secrets
+.env
+.env.*
+
+# Editor & OS
+.DS_Store
+Thumbs.db

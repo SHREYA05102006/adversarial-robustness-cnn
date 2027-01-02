@@ -1,0 +1,34 @@
+model,condition,attack,requested_defense,resolved_defense,accuracy_pct,correct,total,attack_time_s,defense_time_s,inference_time_s,avg_defense_latency_ms,avg_inference_latency_ms,total_eval_time_s,device,seed
+MobileNetV2,Clean,None,None,None,100.0,32,32,0.0,0.0,0.9269,0.0,28.9644,1.0124,cpu,42
+MobileNetV2,FGSM + None,FGSM,None,None,9.375,3,32,3.7213,0.0,0.8102,0.0,25.3187,4.596,cpu,42
+MobileNetV2,PGD + None,PGD,None,None,0.0,0,32,24.0381,0.0,0.7727,0.0,24.1482,24.8736,cpu,42
+MobileNetV2,FGSM + Gaussian,FGSM,Gaussian,Gaussian,25.0,8,32,2.4073,0.0424,0.835,1.3249,26.0943,3.3273,cpu,42
+MobileNetV2,FGSM + JPEG,FGSM,JPEG,JPEG,12.5,4,32,2.5501,0.1973,0.9624,6.1651,30.0757,3.7731,cpu,42
+MobileNetV2,FGSM + BitDepth,FGSM,BitDepth,BitDepth,12.5,4,32,2.6107,0.0107,0.8071,0.335,25.2233,3.4919,cpu,42
+MobileNetV2,PGD + Gaussian,PGD,Gaussian,Gaussian,21.875,7,32,22.1517,0.0233,0.7042,0.729,22.0069,22.9295,cpu,42
+MobileNetV2,PGD + JPEG,PGD,JPEG,JPEG,53.125,17,32,21.4664,0.0897,0.676,2.8035,21.1261,22.2898,cpu,42
+MobileNetV2,PGD + BitDepth,PGD,BitDepth,BitDepth,0.0,0,32,22.3946,0.0088,0.8298,0.2764,25.9321,23.2731,cpu,42
+MobileNetV2,FGSM + Adaptive,FGSM,Adaptive,Gaussian,25.0,8,32,2.2053,0.0203,0.653,0.6339,20.4056,2.93,cpu,42
+MobileNetV2,PGD + Adaptive,PGD,Adaptive,JPEG,53.125,17,32,22.1052,0.1391,0.7448,4.3466,23.276,23.0305,cpu,42
+ShuffleNetV2,Clean,None,None,None,96.875,31,32,0.0,0.0,0.3226,0.0,10.0821,0.3757,cpu,42
+ShuffleNetV2,FGSM + None,FGSM,None,None,6.25,2,32,0.8442,0.0,0.2936,0.0,9.1761,1.1779,cpu,42
+ShuffleNetV2,PGD + None,PGD,None,None,0.0,0,32,6.657,0.0,0.2779,0.0,8.6842,6.9905,cpu,42
+ShuffleNetV2,FGSM + Gaussian,FGSM,Gaussian,Gaussian,34.375,11,32,0.5862,0.0748,0.2085,2.3377,6.516,0.9106,cpu,42
+ShuffleNetV2,FGSM + JPEG,FGSM,JPEG,JPEG,37.5,12,32,0.6854,0.1015,0.2177,3.1715,6.8038,1.0488,cpu,42
+ShuffleNetV2,FGSM + BitDepth,FGSM,BitDepth,BitDepth,6.25,2,32,0.6405,0.0078,0.2361,0.2426,7.3792,0.9148,cpu,42
+ShuffleNetV2,PGD + Gaussian,PGD,Gaussian,Gaussian,21.875,7,32,6.3233,0.0197,0.2381,0.6147,7.4392,6.6109,cpu,42
+ShuffleNetV2,PGD + JPEG,PGD,JPEG,JPEG,59.375,19,32,6.5223,0.0895,0.2562,2.7971,8.006,6.8977,cpu,42
+ShuffleNetV2,PGD + BitDepth,PGD,BitDepth,BitDepth,0.0,0,32,6.5059,0.0074,0.2584,0.231,8.0755,6.8006,cpu,42
+ShuffleNetV2,FGSM + Adaptive,FGSM,Adaptive,JPEG,37.5,12,32,0.6265,0.0577,0.253,1.8043,7.9048,0.9821,cpu,42
+ShuffleNetV2,PGD + Adaptive,PGD,Adaptive,JPEG,59.375,19,32,6.4256,0.0815,0.261,2.5475,8.1551,6.809,cpu,42
+SqueezeNet,Clean,None,None,None,96.875,31,32,0.0,0.0,0.4329,0.0,13.5279,0.483,cpu,42
+SqueezeNet,FGSM + None,FGSM,None,None,18.75,6,32,0.7566,0.0,0.4628,0.0,14.4627,1.2482,cpu,42
+SqueezeNet,PGD + None,PGD,None,None,0.0,0,32,7.7234,0.0,0.4126,0.0,12.8942,8.1669,cpu,42
+SqueezeNet,FGSM + Gaussian,FGSM,Gaussian,Gaussian,3.125,1,32,0.7191,0.0196,0.4491,0.6112,14.0355,1.2162,cpu,42
+SqueezeNet,FGSM + JPEG,FGSM,JPEG,JPEG,31.25,10,32,0.6849,0.1166,0.4624,3.6438,14.4515,1.2942,cpu,42
+SqueezeNet,FGSM + BitDepth,FGSM,BitDepth,BitDepth,15.625,5,32,0.6807,0.0765,0.4574,2.3891,14.2946,1.2548,cpu,42
+SqueezeNet,PGD + Gaussian,PGD,Gaussian,Gaussian,0.0,0,32,7.7218,0.0182,0.407,0.5689,12.7195,8.1883,cpu,42
+SqueezeNet,PGD + JPEG,PGD,JPEG,JPEG,31.25,10,32,9.0271,0.1041,0.4357,3.2545,13.617,9.594,cpu,42
+SqueezeNet,PGD + BitDepth,PGD,BitDepth,BitDepth,0.0,0,32,7.9679,0.008,0.4532,0.2504,14.1615,8.4751,cpu,42
+SqueezeNet,FGSM + Adaptive,FGSM,Adaptive,JPEG,31.25,10,32,0.7089,0.0674,0.4652,2.1058,14.5375,1.2807,cpu,42
+SqueezeNet,PGD + Adaptive,PGD,Adaptive,JPEG,31.25,10,32,7.8757,0.0845,0.4122,2.6412,12.8826,8.4125,cpu,42
